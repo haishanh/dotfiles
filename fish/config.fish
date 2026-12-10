@@ -93,8 +93,7 @@ if [ -d $t ]; fish_add_path -P $t; end
 
 # fnm
 # fnm env --use-on-cd | source
-set FNM_PATH "/opt/homebrew/opt/fnm/bin"
-if [ -d "$FNM_PATH" ]
+if command -q fnm
   fnm env | source
 end
 
