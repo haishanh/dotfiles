@@ -1,4 +1,6 @@
 .DS_Store
+.pi/
+fish/.pi/
 
 fish/local.fish
 fish/fish_variables
