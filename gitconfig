@@ -88,14 +88,10 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
-[credential "https://git.build.ingka.ikea.com"]
-	provider = github
 [credential "https://github.com"]
 	username = haishanh
 [include]
     path = ~/.gitconfig-work
-[credential "https://git.chatgpt-team.site"]
-	provider = generic
 [credential]
 	helper = 
 	helper = /usr/local/share/gcm-core/git-credential-manager
