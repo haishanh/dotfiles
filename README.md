@@ -11,7 +11,6 @@ ln -s $PWD/kitty.conf ~/.config/kitty/kitty.conf
 ln -s $PWD/kitty/snazzy.conf ~/.config/kitty/snazzy.conf
 
 ln -sf $PWD/ghostty ~/.config/ghostty
-ln -s $PWD/mise ~/.config/mise
 ln -s $PWD/dotconfig/herdr/config.toml ~/.config/herdr/config.toml
 
 # vim - see setup

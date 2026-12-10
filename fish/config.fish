@@ -17,7 +17,7 @@ fish_add_path -P ~/go/bin
 # rust / cargo / rustup
 set --local t ~/.cargo/bin
 if [ -d $t ]; fish_add_path -P $t; end
-# python uv / mise
+# user-installed tools (including uv)
 fish_add_path -P ~/.local/bin
 # homebrew ruby
 fish_add_path -P /opt/homebrew/opt/ruby/bin
@@ -67,9 +67,13 @@ set -gx PNPM_HOME "$HOME/Library/pnpm"
 fish_add_path -P $PNPM_HOME/bin
 # pnpm end
 
-zoxide init fish | source
+if command -q zoxide
+  zoxide init fish | source
+end
 
-alias ls eza
+if command -q eza
+  alias ls eza
+end
 # alias vim nvim
 
 # Added by OrbStack: command-line tools and integration
@@ -92,12 +96,6 @@ if [ -d $t ]; fish_add_path -P $t; end
 set FNM_PATH "/opt/homebrew/opt/fnm/bin"
 if [ -d "$FNM_PATH" ]
   fnm env | source
-end
-
-# active mise
-# https://mise.jdx.dev/getting-started.html#activate-mise
-if test -x "$HOME/.local/bin/mise"
-  $HOME/.local/bin/mise activate fish | source
 end
 
 # local.fish

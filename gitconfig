@@ -4,24 +4,6 @@
 [core]
 	editor = nvim
 	excludesfile = ~/.gitignore_global
-  # https://github.com/dandavison/delta
-  # brew install git-delta
-  pager = delta
-
-[interactive]
-    diffFilter = delta --color-only
-
-[delta]
-  line-numbers = true
-  decorations = true
-  # features = side-by-side line-numbers decorations
-  whitespace-error-style = 22 reverse
-	navigate = true
-
-[delta "decorations"]
-  commit-decoration-style = bold yellow box ul
-  file-style = bold yellow ul
-  file-decoration-style = none
 
 [column]
   ui = auto
@@ -54,6 +36,8 @@
 	oldHighlight = red bold 52
 	newNormal = green bold
 	newHighlight = green bold 22
+[diff]
+  colorMoved = zebra
 [color "diff"]
 	meta = 227
 	frag = magenta bold
