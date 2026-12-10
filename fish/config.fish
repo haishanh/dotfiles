@@ -1,7 +1,3 @@
-# active mise
-# https://mise.jdx.dev/getting-started.html#activate-mise
-$HOME/.local/bin/mise activate fish | source
-
 if status is-interactive && test -f ~/.config/fish/custom/fzf.fish
   source ~/.config/fish/custom/fzf.fish
   fzf_key_bindings
@@ -31,8 +27,6 @@ fish_add_path -P /opt/homebrew/opt/ruby/bin
 # below directive should do the same
 fish_add_path -P ~/.deno/bin
 
-fish_add_path -P ~/.local/bin
-
 # Postgres.app
 set --local t /Applications/Postgres.app/Contents/Versions/latest/bin
 if [ -d $t ]; fish_add_path -P $t; end
@@ -58,6 +52,13 @@ set -gx LANG en_US.UTF-8
 set -gx LC_CTYPE en_US.UTF-8
 set -gx LC_ALL en_US.UTF-8
 
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+set -gx FZF_DEFAULT_COMMAND "fd --type file --color=always"
+set -gx FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
+set -gx FZF_DEFAULT_OPTS "--ansi"
+set -g fish_greeting "~~~"
+
 # no proxy
 # https_proxy= http_proxy= all_proxy= HTTPS_PROXY= HTTP_PROXY= ALL_PROXY=
 
@@ -77,7 +78,7 @@ source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
-set --export PATH $BUN_INSTALL/bin $PATH
+fish_add_path -P $BUN_INSTALL/bin
 
 # The next line updates PATH for the Google Cloud SDK.
 set --local t "$HOME/.usr/lib/google-cloud-sdk/path.fish.inc"
@@ -91,6 +92,12 @@ if [ -d $t ]; fish_add_path -P $t; end
 set FNM_PATH "/opt/homebrew/opt/fnm/bin"
 if [ -d "$FNM_PATH" ]
   fnm env | source
+end
+
+# active mise
+# https://mise.jdx.dev/getting-started.html#activate-mise
+if test -x "$HOME/.local/bin/mise"
+  $HOME/.local/bin/mise activate fish | source
 end
 
 # local.fish

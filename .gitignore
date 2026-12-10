@@ -1,3 +1,5 @@
-fish/local.fish
+.DS_Store
 
+fish/local.fish
+fish/fish_variables
 fish/completions/bun.fish
