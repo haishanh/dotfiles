@@ -20,7 +20,6 @@ config_vim() {
 
 config_shell() {
   ln -s $PWD/commonrc ~/.commonrc
-  ln -s $PWD/zshrc ~/.zshrc
 }
 
 config_tmux() {
