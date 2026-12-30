@@ -102,3 +102,8 @@ set --local t "$HOME/.config/fish/local.fish"
 if [ -f $t ]
   source $t
 end
+
+if command -q try
+  # https://github.com/tobi/try-blood
+  command try init fish | source
+end
