@@ -1,53 +1,16 @@
-if status is-interactive && test -f ~/.config/fish/custom/fzf.fish
-  source ~/.config/fish/custom/fzf.fish
-  fzf_key_bindings
-end
-
 # set -gx ATUIN_SESSION (atuin uuid)
-
 # if status is-interactive
-# #   # https://github.com/atuinsh/atuin
 #   atuin init fish | source
 # end
 
-# fish_add_path: with -P we Manipulate PATH directly (not adding to ~/.config/fish/fish_variables fish_user_paths)
-fish_add_path -P ~/.usr/bin
-# go / golang
-fish_add_path -P ~/go/bin
-# rust / cargo / rustup
-set --local t ~/.cargo/bin
-if [ -d $t ]; fish_add_path -P $t; end
-# user-installed tools (including uv)
-fish_add_path -P ~/.local/bin
-# homebrew ruby
-fish_add_path -P /opt/homebrew/opt/ruby/bin
-# deno
-# https://deno.land/install.sh will install deno to ~/.deno/bin/deno
-# deno install script will also create ~/.deno/env.fish, which we can "source"
-# below directive should do the same
-fish_add_path -P ~/.deno/bin
-
-# Postgres.app
-set --local t /Applications/Postgres.app/Contents/Versions/latest/bin
-if [ -d $t ]; fish_add_path -P $t; end
-
-# turso
-set --local t "$HOME/.turso"
-if [ -d $t ]; fish_add_path -P $t; end
-
+# Homebrew
 if test -x /opt/homebrew/bin/brew
-  eval "$(/opt/homebrew/bin/brew shellenv fish)"
+  /opt/homebrew/bin/brew shellenv fish | source
 else if test -x /home/linuxbrew/.linuxbrew/bin/brew
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv fish)"
+  /home/linuxbrew/.linuxbrew/bin/brew shellenv fish | source
 end
 
-# set -x https_proxy http://127.0.0.1:7890
-# set -x http_proxy http://127.0.0.1:7890
-# set -x all_proxy socks5://127.0.0.1:7890
-# set -x HTTPS_PROXY http://127.0.0.1:7890
-# set -x HTTP_PROXY http://127.0.0.1:7890
-# set -x ALL_PROXY socks5://127.0.0.1:7890
-
+# Locale & defaults
 set -gx LANG en_US.UTF-8
 set -gx LC_CTYPE en_US.UTF-8
 set -gx LC_ALL en_US.UTF-8
@@ -59,51 +22,54 @@ set -gx FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
 set -gx FZF_DEFAULT_OPTS "--ansi"
 set -g fish_greeting "~~~"
 
-# no proxy
-# https_proxy= http_proxy= all_proxy= HTTPS_PROXY= HTTP_PROXY= ALL_PROXY=
-
-# pnpm
 set -gx PNPM_HOME "$HOME/Library/pnpm"
-fish_add_path -P $PNPM_HOME/bin
-# pnpm end
+set -gx BUN_INSTALL "$HOME/.bun"
 
-if command -q zoxide
-  zoxide init fish | source
-end
-
-if command -q eza
-  alias ls eza
-end
-# alias vim nvim
+# fish_add_path -P modifies PATH directly (without writing fish_user_paths in fish_variables)
+# and skips non-existent directories automatically.
+# Note: ~/.cargo/bin and ~/.local/bin are handled by conf.d/rustup.fish and conf.d/uv.env.fish.
+fish_add_path -P \
+  ~/.usr/bin \
+  ~/go/bin \
+  /opt/homebrew/opt/ruby/bin \
+  ~/.deno/bin \
+  /Applications/Postgres.app/Contents/Versions/latest/bin \
+  ~/.turso \
+  $PNPM_HOME/bin \
+  $BUN_INSTALL/bin \
+  ~/.usr/lib/google-cloud-sdk/bin \
+  ~/.antigravity/antigravity/bin
 
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
-# bun
-set --export BUN_INSTALL "$HOME/.bun"
-fish_add_path -P $BUN_INSTALL/bin
-
-# The next line updates PATH for the Google Cloud SDK.
-set --local t "$HOME/.usr/lib/google-cloud-sdk/path.fish.inc"
-if [ -f $t ]; . $t; end
-
-set --local t "$HOME/.antigravity/antigravity/bin"
-if [ -d $t ]; fish_add_path -P $t; end
-
 # fnm
-# fnm env --use-on-cd | source
 if command -q fnm
   fnm env | source
 end
 
-# local.fish
-set --local t "$HOME/.config/fish/local.fish"
-if [ -f $t ]
-  source $t
+# Interactive-only setup
+if status is-interactive
+  if command -q fzf
+    fzf --fish | source
+  end
+
+  if command -q zoxide
+    zoxide init fish | source
+  end
+
+  if command -q eza
+    alias ls eza
+  end
+
+  if command -q try
+    # https://github.com/tobi/try-blood
+    command try init fish | source
+  end
 end
 
-if command -q try
-  # https://github.com/tobi/try-blood
-  command try init fish | source
+# local.fish
+if test -f ~/.config/fish/local.fish
+  source ~/.config/fish/local.fish
 end

@@ -1,3 +1,4 @@
 function v
-  nvim (fzf -m)
+  set -l files (fzf -m)
+  and nvim $files
 end

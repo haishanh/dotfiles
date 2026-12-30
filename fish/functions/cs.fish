@@ -27,8 +27,8 @@ function cs --argument-names cmd
             echo "  x-date:today  # he "
             echo "  token==secret # Query"
             echo "  name=John     # Data field"
-            echo "  "'"'ids[]=10'"'   "   # ids[0]=10"
-            echo "  ids[]=10 # ids[1]=20"
+            echo '  "ids[]=10" # ids[0]=10'
+            echo '  "ids[]=20" # ids[1]=20'
             echo "  age:=29 # Raw JSON"
             echo ""
             echo "# application/x-www-form-urlencoded"
@@ -36,6 +36,8 @@ function cs --argument-names cmd
             echo "http --form POST httpbin.org/anything name=foo"
         case "" -h --help
             echo "Usage: cs command  Show help for command"
+            echo "       cs pnpm"
+            echo "       cs kubectl"
             echo "       cs gcloud"
             echo "       cs http"
 
