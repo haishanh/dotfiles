@@ -29,6 +29,7 @@ set -gx BUN_INSTALL "$HOME/.bun"
 # and skips non-existent directories automatically.
 # Note: ~/.cargo/bin and ~/.local/bin are handled by conf.d/rustup.fish and conf.d/uv.env.fish.
 fish_add_path -P \
+  ~/.local/bin \
   ~/.usr/bin \
   ~/go/bin \
   /opt/homebrew/opt/ruby/bin \
@@ -37,8 +38,7 @@ fish_add_path -P \
   ~/.turso \
   $PNPM_HOME/bin \
   $BUN_INSTALL/bin \
-  ~/.usr/lib/google-cloud-sdk/bin \
-  ~/.antigravity/antigravity/bin
+  ~/.usr/lib/google-cloud-sdk/bin
 
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
