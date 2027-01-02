@@ -33,12 +33,12 @@ fish_add_path -P \
   ~/.usr/bin \
   ~/go/bin \
   /opt/homebrew/opt/ruby/bin \
-  ~/.deno/bin \
   /Applications/Postgres.app/Contents/Versions/latest/bin \
   ~/.turso \
   $PNPM_HOME/bin \
   $BUN_INSTALL/bin \
-  ~/.usr/lib/google-cloud-sdk/bin
+  ~/.usr/lib/google-cloud-sdk/bin \
+  ~/.blood/shims # blood-tools https://github.com/anomalyco/blood/blob/dev/apps/blood-tools/README.md
 
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
